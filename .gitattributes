@@ -1,0 +1,1 @@
+public/strictly-off-the-clock/**/*.png filter=lfs diff=lfs merge=lfs -text
