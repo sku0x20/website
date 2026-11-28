@@ -1,0 +1,19 @@
+For Stopgap 5.0, I spent 50 commits making its serde catalog negotiate media types the RFC 9110 way. Then I deleted all of it.
+
+Stopgap is my compile-time Kotlin toolkit for HTTP services on Helidon. Through 4.1, a catalog picked a serde on every request from Content-Type and Accept. Getting that right kept surfacing more machinery than value:
+
+• The matching policy never ended: q-values, wildcards, q=0, charset aliases, Vary.
+• Multipart's boundary changes on every request, so a serde can't declare the exact types it accepts.
+• The lookup cache was keyed on header text the client chooses. Vary one parameter per request and it grows without bound.
+• Almost nobody needs it. Most endpoints speak exactly one media type.
+
+What replaced it: one request mapper and one response mapper per endpoint, chosen by an annotation.
+→ KSP turns it into a typed parameter, and the generated route calls it directly
+→ no lookup per request
+→ a missing mapper fails at startup, not on the first request that needs it
+
+An endpoint that really needs negotiation writes a mapper that reads Accept. Everyone else gets one media type and none of the RFC 9110 bugs.
+
+Full write-up, including the */* trap in Helidon's media type matching and why an empty body came back as a 500, in the comments 👇
+
+#Kotlin #Java #Helidon #HTTP #RFC9110 #APIDesign #KSP

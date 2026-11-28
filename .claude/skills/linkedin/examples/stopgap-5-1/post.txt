@@ -1,0 +1,23 @@
+Flyway is the default answer for schema migrations on the JVM. For Stopgap 5.1 I picked a Go binary instead.
+
+Stopgap is my compile-time Kotlin toolkit for HTTP services on Helidon. Its example service used to run CREATE TABLE IF NOT EXISTS on startup. 5.1 replaces that with versioned migrations, under the same rule as the rest of Stopgap: no reflection.
+
+Flyway leans on ServiceLoader plugins, reflective config and classpath scanning. That's friction for a GraalVM native image, and it puts a framework inside an app that's otherwise plain JDBC.
+
+So the migrations run outside the app, with dbmate:
+→ plain SQL files with up and down sections
+→ --wait holds until Postgres accepts connections
+→ --migration-lock lets several replicas start at once and migrate only once
+→ one static binary, copied into both the JVM and the native image
+
+The entrypoint migrates, then execs the app, so the app stays PID 1 and still gets SIGTERM. Pass "migrate" and it only migrates, for a deploy step or an init container.
+
+Two choices I'd make again:
+• A separate DB_MIGRATE_URL. The schema owner can differ from the app's user, which then only needs to read and write rows.
+• Plain CREATE TABLE, no IF NOT EXISTS. dbmate tracks applied versions, so a table without one means the database is in a state I didn't expect. Failing loudly beats skipping.
+
+The catch: dbmate records versions, not checksums. Editing an applied migration does nothing, so you add a new one.
+
+Release notes and the PR with the full reasoning in the comments 👇
+
+#Kotlin #Java #PostgreSQL #GraalVM #Docker #DatabaseMigrations

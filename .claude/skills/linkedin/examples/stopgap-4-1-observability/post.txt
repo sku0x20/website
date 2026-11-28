@@ -1,0 +1,23 @@
+Every week on here someone cuts latency from 100ms to 80ms.
+My first question is always: how did you measure that?
+
+So I built the measuring part into Stopgap, my Kotlin toolkit on Oracle's Helidon (Java virtual threads, no reflection, no magic). One request now leaves 4 kinds of evidence:
+
+→ Distributed tracing: server → my code → every SQL query → every outbound HTTP call
+→ Logs: every line carries the trace id of the request that wrote it
+→ Metrics: a latency spike on a Grafana chart links straight to the trace behind it (exemplars)
+→ Continuous profiling: a slow request opens a flame graph of the JVM code that ran (async-profiler + Pyroscope)
+
+All through ONE OpenTelemetry SDK, into Grafana's LGTM stack: Tempo, Loki, Prometheus, Pyroscope. Nothing builds its own.
+
+What fought back:
+• Helidon recorded milliseconds into a seconds histogram. Every 1s request looked like 1000s.
+• The access log ran after the trace closed, so the one log line you read most had no trace id.
+• The profiler names itself a random "javaspy", so profiles never link to a trace. Silently.
+• In Docker, the JVM runs as PID 1. The second heap dump gets skipped because java_pid1.hprof already exists.
+
+The surprise: OpenTelemetry's profiling group started in 2022. Profiles reached alpha in March 2026. Four years.
+
+Full write-up with every trade-off, and the bill (~1.5s startup), in the comments 👇
+
+#OpenTelemetry #Observability #Java #Kotlin #Helidon
