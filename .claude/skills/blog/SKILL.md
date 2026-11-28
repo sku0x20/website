@@ -29,12 +29,15 @@ Then list for the user: outline, conflicts found, and open questions. Wait for a
 ## 3. Draft
 
 - File: `src/content/blog/YYYY-MM-DD-<slugified-title>.md`. Rename if the title changes.
-- Frontmatter: `title`, `description`, `date: "Mon DD, YYYY"`, `tags: [...]`.
-- Voice: first person singular ("I"), plain and direct, battle scars and exact mechanics over tutorial fluff. No stock closers reused from other posts.
-- Privacy: no employer name next to criticism, look-alike schemas (main columns only), no secret gist links.
+- Frontmatter: `title`, `description`, `date: "Mon DD, YYYY"`, `tags: [...]`, and optionally `image: "/assets/<name>.png"` (file in `public/assets/`; becomes the og:image).
+- Voice: first person singular ("I", not "we"): the user is the only infra person. Plain and direct, battle scars and exact mechanics over tutorial fluff.
+- No stock closers: grep `src/content/blog/` before using a punchy aside ("future me", "another day", "problem for") and invent a fresh one if it's been used.
+- Privacy: naming eglu is OK, even next to a critical "before" (ask once per post, default to naming it). Always strip internal hostnames, IPs, hub IDs, security findings and people's names. Look-alike schemas (main columns only), no secret gist links.
 - Hedge what isn't known ("presumably"), don't invent fleet sizes or scale numbers.
 
 Commit locally after the draft. Never push without asking — pushing publishes.
+
+While iterating, keep the user's own additions (bullets, backticks, phrasing) and fix only typos, until they say "touch everything". That latitude is per request: once they've done their own wording pass, stop polishing.
 
 ## 4. Review
 
@@ -43,3 +46,7 @@ Run the `writing-for-developer` skill on the draft (Facts / Focus / Flow, patter
 - Em dashes: keep them sparse.
 - Check every link resolves.
 - Report findings as a list with line refs; ask before applying anything that changes meaning.
+
+## 5. After it's published
+
+For the LinkedIn post, use the `linkedin` skill.
