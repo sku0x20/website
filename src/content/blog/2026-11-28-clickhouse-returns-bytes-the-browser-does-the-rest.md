@@ -2,7 +2,7 @@
 title: "ClickHouse Returns Bytes, the Browser Does the Rest"
 description: "Hub packets moved to ClickHouse, and people needed to read them in Grafana. The design call: ClickHouse filters and returns plain hex, nothing more. Formatting, grep and download run in the browser, on rows already loaded."
 date: "Nov 28, 2026"
-tags: ["Grafana", "ClickHouse", "IoT", "Architecture", "Claude Code"]
+tags: ["Grafana", "ClickHouse", "IoT", "Architecture"]
 image: "/assets/hex-table-regex-grep.png"
 ---
 
