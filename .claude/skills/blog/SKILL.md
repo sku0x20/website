@@ -21,7 +21,7 @@ Pair-programming style: discuss before drafting, short back-and-forth.
 The user speaks from memory; memory drifts. Before writing a technical claim, find the source:
 
 - Gists: `gh gist list`, `gh gist view <id> -f <file> --raw` (many are secret — never link or paste them whole).
-- Work code: `~/workspace/projects/` (e.g. `rpcbackend`). Read the actual code path, don't trust the recap.
+- Work code: find the repo in `~/workspace/projects/`. Read the actual code path, don't trust the recap.
 - Numbers: cross-check earlier posts in `src/content/blog/` and `src/pages/resume.astro`. If sources disagree, ask which is right.
 
 Then list for the user: outline, conflicts found, and open questions. Wait for answers.
