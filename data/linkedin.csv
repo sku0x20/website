@@ -46,3 +46,4 @@ Which request burned the CPU? Span-tagged profiles on virtual threads,2026-10-24
 Stopgap 5.0: I deleted content negotiation,2026-10-29,https://www.linkedin.com/feed/update/urn:li:activity:7521416888703188992/
 Stopgap 5.1: versioned migrations with a Go binary instead of Flyway,2026-11-07,https://www.linkedin.com/feed/update/urn:li:activity:7524738212980887552/
 They were never logs: hex packet logs from Loki to ClickHouse,2026-11-13,https://www.linkedin.com/feed/update/urn:li:activity:7527002044247789568/
+ClickHouse returns bytes, the browser does the rest: Grafana hex table panel,2026-11-28,https://www.linkedin.com/feed/update/urn:li:activity:7532501608195317760/
