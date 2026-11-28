@@ -1,0 +1,48 @@
+about,date,link
+Just remembered I have LinkedIn,2024-07-17,https://www.linkedin.com/feed/update/urn:li:share:7219434069225349123/
+Meme: from where??,2024-09-16,https://www.linkedin.com/feed/update/urn:li:activity:7241505272647540737/
+Meme: I don't usually make memes,2024-09-16,https://www.linkedin.com/feed/update/urn:li:activity:7241504985883049984/
+Shared Holly Cummins' GOTO talk on Quarkus; rant on trick-question interviews,2024-09-28,https://www.linkedin.com/feed/update/urn:li:share:7245784519184687104/
+Thoughtworks xConf and Unmesh Joshi's distributed systems workshop,2024-11-22,https://www.linkedin.com/feed/update/urn:li:share:7265727992071413760/
+Meme: me on the weekend after a Friday deployment,2024-12-05,https://www.linkedin.com/feed/update/urn:li:activity:7270453977429753856/
+Attending #nammaMUG for the first time,2026-01-31,https://www.linkedin.com/feed/update/urn:li:activity:7423217407046938624/
+Java exceptions swallowed: a production issue with nothing in the logs,2026-03-22,https://www.linkedin.com/feed/update/urn:li:activity:7441373561144995840/
+Reusing Encryptor instances instead of one per packet: ThreadLocal and Project Loom,2026-03-29,https://www.linkedin.com/feed/update/urn:li:activity:7443925455386193920/
+Zero-downtime deployments with nothing but iptables,2026-04-06,https://www.linkedin.com/feed/update/urn:li:activity:7446822966400655360/
+AI agents and the refactoring loop,2026-04-16,https://www.linkedin.com/feed/update/urn:li:activity:7450519422118559744/
+AI is a glorified search engine: pairing with AI on a feature flags system,2026-04-18,https://www.linkedin.com/feed/update/urn:li:activity:7451208296515997696/
+Avoid Linux,2026-06-09,https://www.linkedin.com/feed/update/urn:li:activity:7469994431404748800/
+What rate limiting actually means,2026-06-15,https://www.linkedin.com/feed/update/urn:li:activity:7472210849969950720/
+Shared 'AI Is Discovering the Doorman Fallacy': SE is more than writing code,2026-06-20,https://www.linkedin.com/feed/update/urn:li:activity:7474095160264556544/
+AssertGo v1.0.0: a type-safe assertion library for Go,2026-06-25,https://www.linkedin.com/feed/update/urn:li:activity:7475998438556336129/
+Introducing Stopgap: a Kotlin toolkit without the framework tax,2026-07-02,https://www.linkedin.com/feed/update/urn:li:activity:7478344066653409280/
+"Rebuilt the website hosting on GCP end to end: global load balancer, internal Cloud Run",2026-07-13,https://www.linkedin.com/feed/update/urn:li:activity:7482414921125675008/
+Published paper: Connection-Agnostic Presence Tracking for Stateless Distributed Backends,2026-07-31,https://www.linkedin.com/feed/update/urn:li:activity:7488883357221838849/
+The ghost connection: why Redis pub/sub died after every deploy,2026-08-13,https://www.linkedin.com/feed/update/urn:li:activity:7493533472494501888/
+MongoDB is schemaless and needs more discipline,2026-08-16,https://www.linkedin.com/feed/update/urn:li:activity:7494650662337658881/
+Hunting for a UDP load balancer,2026-08-19,https://www.linkedin.com/feed/update/urn:li:activity:7495841319483998208/
+Shopping for a VM,2026-08-20,https://www.linkedin.com/feed/update/urn:li:activity:7496170138136879104/
+Exorcising a haunted keyboard,2026-08-22,https://www.linkedin.com/feed/update/urn:li:activity:7496976085641953280/
+One VM over IPv4 and IPv6: nftables and NAT64,2026-08-23,https://www.linkedin.com/feed/update/urn:li:activity:7497230721238036480/
+SAN certificates instead of SNI cert lookup in java-grpc,2026-08-24,https://www.linkedin.com/feed/update/urn:li:activity:7497526602801721344/
+Another Russian doll in Go: accidentally reinventing Hamcrest,2026-08-26,https://www.linkedin.com/feed/update/urn:li:activity:7498225187776229376/
+Singleton services and the Russian doll pattern,2026-08-26,https://www.linkedin.com/feed/update/urn:li:activity:7498224619187929089/
+Strapi has no sane local development,2026-09-03,https://www.linkedin.com/feed/update/urn:li:activity:7501283175781027842/
+The ghost connection II: the poisoned pool,2026-09-04,https://www.linkedin.com/feed/update/urn:li:activity:7501609977128755201/
+AssertGo v1.1.0 with Go 1.27 generic methods,2026-09-04,https://www.linkedin.com/feed/update/urn:li:activity:7501564476446392321/
+Modernizing a 4-year-old GitHub Actions pipeline: 10+ minutes to 6 seconds,2026-09-20,https://www.linkedin.com/feed/update/urn:li:activity:7507346593562378240/
+The 100ms password: BCrypt pinned production CPU at 100%,2026-09-20,https://www.linkedin.com/feed/update/urn:li:activity:7507346324535787520/
+MongoDB 54x smaller by moving Base64 image blobs to GCS,2026-09-20,https://www.linkedin.com/feed/update/urn:li:activity:7507345931944665088/
+Stopgap 3.0.0: authentication built into the codegen,2026-09-27,https://www.linkedin.com/feed/update/urn:li:activity:7510016425110134785/
+Stopgap 4.0.0: no more generating code with strings,2026-10-07,https://www.linkedin.com/feed/update/urn:li:activity:7513703729712271360/
+Low-level async IO in Zig with kqueue,2026-10-15,https://www.linkedin.com/feed/update/urn:li:activity:7516617492048318464/
+Giving MongoDB an operator in the GKE lab,2026-10-18,https://www.linkedin.com/feed/update/urn:li:activity:7517672910698844161/
+"Rebuilding my Kubernetes lab on GKE with Kustomize and kapp, no Helm or Argo CD",2026-10-18,https://www.linkedin.com/feed/update/urn:li:activity:7517611236512055296/
+Valkey StatefulSet on GKE: pod vs container securityContext,2026-10-18,https://www.linkedin.com/feed/update/urn:li:activity:7517514852379189248/
+Moving IoT telemetry from nested folders to ClickHouse,2026-10-20,https://www.linkedin.com/feed/update/urn:li:activity:7518316114213318657/
+Shared Gergely Orosz on eMudhra: India's certificate security,2026-10-21,https://www.linkedin.com/feed/update/urn:li:activity:7518721273779146752/
+Stopgap observability: four kinds of evidence per request,2026-10-23,https://www.linkedin.com/feed/update/urn:li:activity:7519504559875022848/
+Which request burned the CPU? Span-tagged profiles on virtual threads,2026-10-24,https://www.linkedin.com/feed/update/urn:li:activity:7519748509965733888/
+Stopgap 5.0: I deleted content negotiation,2026-10-29,https://www.linkedin.com/feed/update/urn:li:activity:7521416888703188992/
+Stopgap 5.1: versioned migrations with a Go binary instead of Flyway,2026-11-07,https://www.linkedin.com/feed/update/urn:li:activity:7524738212980887552/
+They were never logs: hex packet logs from Loki to ClickHouse,2026-11-13,https://www.linkedin.com/feed/update/urn:li:activity:7527002044247789568/
