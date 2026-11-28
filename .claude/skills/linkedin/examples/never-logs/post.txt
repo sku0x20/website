@@ -1,0 +1,24 @@
+Every UDP packet between eglu's cloud and ~5,000 hubs went to Loki as a line of hex text. 86.4% of everything Loki ingested.
+
+I'd even optimized it once: swapped String.format for HexFormat after a flame graph pointed at hex formatting. Good fix, wrong problem.
+
+It clicked while I was going through Google Cloud cert material, somewhere in the BigQuery part: these were never logs. They're analytics data.
+
+So they moved to ClickHouse, as raw bytes:
+→ each packet stored as byte slices in wire order; concat() gives back the exact packet
+→ no hex in storage; the dashboard SQL renders it for the rows a human is looking at
+→ ORDER BY (hub_id, ts), daily partitions, 30-day TTL that drops whole days
+→ codecs picked on one real day: the default LZ4 would have been 518 MB/day, the chosen ones 193 MB
+
+Day 1, measured:
+• 190.6 MB stored per day, 17.9% of the old gzipped backup
+• one busy hub's full day: 27–65 ms per panel. In Loki it didn't fit in one query (7.5 MB > 4 MiB)
+• 0 packets lost against Loki over 3 hours, including a 7,465/s burst
+
+Two scars worth sharing:
+• The Grafana ClickHouse plugin adds 4 s to your query timeout. 30 s became 34 s, over the user's 30 s cap, so every query was refused while the health check stayed green.
+• Delta works on FixedString. My packet counter is raw bytes, not a number, and Delta still took it from 37 MB to 10.5 MB, byte-exact.
+
+Full write-up in the comments 👇
+
+#ClickHouse #Grafana #Loki #IoT #Observability #DataEngineering

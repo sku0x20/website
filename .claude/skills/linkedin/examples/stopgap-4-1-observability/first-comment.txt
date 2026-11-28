@@ -1,0 +1,2 @@
+Full write-up: https://www.sku20.dev/blog/observability-in-stopgap-4-1-one-sdk-four-signals/
+Code and design doc (RFC-0002): https://github.com/sku0x20/stopgap

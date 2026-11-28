@@ -1,0 +1,2 @@
+Full write-up: https://www.sku20.dev/blog/which-request-burned-the-cpu-span-tagged-profiles-on-virtual-threads/
+Design doc (RFC-0002): https://github.com/sku0x20/stopgap/blob/main/docs/proposals/0002-observability.md

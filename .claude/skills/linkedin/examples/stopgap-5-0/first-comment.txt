@@ -1,0 +1,2 @@
+Full write-up: https://www.sku20.dev/blog/stopgap-5-0-i-deleted-content-negotiation/
+Design doc (RFC-0003): https://github.com/sku0x20/stopgap/blob/main/docs/proposals/0003-req-res-mappers.md

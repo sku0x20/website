@@ -1,0 +1,115 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&display=block" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0c0f13;
+    --grid: rgba(255,255,255,0.035);
+    --fg: #e6e9ee;
+    --muted: #8a929c;
+    --dim: #5b636d;
+    --old: #f0a35b;
+    --new: #4fd1b5;
+    --card: #11161c;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1350px; }
+  body {
+    background:
+      linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 54px 54px,
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 54px 54px,
+      var(--bg);
+    color: var(--fg);
+    font-family: "JetBrains Mono", monospace;
+    padding: 64px 66px 0;
+    position: relative;
+  }
+  .kicker { font-size: 18px; letter-spacing: 5px; color: var(--muted); }
+  h1 { font-size: 66px; font-weight: 800; line-height: 1.08; margin-top: 22px; letter-spacing: -1px; }
+  .lede { font-size: 24px; line-height: 1.55; color: var(--muted); margin-top: 28px; }
+  .lede b { color: var(--fg); font-weight: 500; }
+
+  .panel { margin-top: 56px; border: 1px solid rgba(255,255,255,0.14); background: var(--card); padding: 32px 36px; }
+  .title { display: flex; justify-content: space-between; align-items: baseline; }
+  .title .name { font-size: 24px; font-weight: 700; }
+  .title .when { font-size: 16px; letter-spacing: 3px; color: var(--muted); }
+
+  .bars { margin-top: 24px; }
+  .row { display: grid; grid-template-columns: 300px 1fr; align-items: center; margin-top: 18px; }
+  .row .what { font-size: 19px; color: var(--muted); }
+  .row.new .what { color: var(--fg); font-weight: 500; }
+  .track { display: flex; align-items: center; gap: 14px; }
+  .bar { height: 30px; background: rgba(240,163,91,0.75); }
+  .row.new .bar { background: var(--new); }
+  .val { font-size: 20px; font-weight: 700; white-space: nowrap; }
+  .row.old .val { color: var(--old); }
+  .row.new .val { color: var(--new); }
+
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 44px; }
+  .side { border: 1px solid; padding: 22px 24px; }
+  .side.old { border-color: rgba(240,163,91,0.5); background: rgba(240,163,91,0.05); }
+  .side.new { border-color: rgba(79,209,181,0.55); background: rgba(79,209,181,0.05); }
+  .side .who { font-size: 17px; letter-spacing: 3px; color: var(--muted); }
+  .side .big { font-size: 40px; font-weight: 800; margin-top: 10px; }
+  .side.old .big { color: var(--old); }
+  .side.new .big { color: var(--new); }
+  .side .sub { font-size: 18px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 52px; }
+  .stat .n { font-size: 34px; font-weight: 800; color: var(--new); }
+  .stat .t { font-size: 17px; color: var(--muted); margin-top: 6px; line-height: 1.45; }
+
+  footer {
+    position: absolute; left: 66px; right: 66px; bottom: 52px;
+    border-top: 1px solid rgba(255,255,255,0.12); padding-top: 26px;
+    display: flex; justify-content: space-between; align-items: flex-end;
+  }
+  footer .note { font-size: 22px; line-height: 1.5; color: var(--muted); max-width: 640px; }
+  footer .note b { color: var(--fg); font-weight: 500; }
+  footer .links { text-align: right; font-size: 18px; line-height: 1.7; color: var(--dim); }
+</style>
+</head>
+<body>
+  <div class="kicker">EGLU · CLICKHOUSE · LOKI · IOT</div>
+  <h1>They were<br>never logs</h1>
+  <p class="lede">Every UDP packet from <b>~5,000 hubs</b> went to Loki<br>as a line of hex text. It was analytics data.</p>
+
+  <section class="panel">
+    <div class="title"><span class="name">One day of hub packets</span><span class="when">MEASURED</span></div>
+    <div class="bars">
+      <div class="row old"><span class="what">actual packet bytes</span><div class="track"><div class="bar" style="width: 96px"></div><span class="val">2.16 GB</span></div></div>
+      <div class="row old"><span class="what">as hex log lines</span><div class="track"><div class="bar" style="width: 382px"></div><span class="val">8.61 GB</span></div></div>
+      <div class="row old"><span class="what">into Loki</span><div class="track"><div class="bar" style="width: 470px"></div><span class="val">10.6 GB</span></div></div>
+      <div class="row old"><span class="what">gzipped backup</span><div class="track"><div class="bar" style="width: 47px"></div><span class="val">1.065 GB</span></div></div>
+      <div class="row new"><span class="what">ClickHouse, stored</span><div class="track"><div class="bar" style="width: 8px"></div><span class="val">190.6 MB</span></div></div>
+    </div>
+  </section>
+
+  <div class="split">
+    <div class="side old">
+      <div class="who">LOKI · BUSY HUB, 24 H</div>
+      <div class="big">fails</div>
+      <div class="sub">7.5 MB result &gt; 4 MiB limit</div>
+    </div>
+    <div class="side new">
+      <div class="who">CLICKHOUSE · SAME</div>
+      <div class="big">27–65 ms</div>
+      <div class="sub">per dashboard panel</div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">0 lost</div><div class="t">against Loki over 3 h,<br>incl. a 7,465/s burst</div></div>
+    <div class="stat"><div class="n">0 failed</div><div class="t">of 1,069,060<br>insert flushes</div></div>
+    <div class="stat"><div class="n">19.4M</div><div class="t">ping ACKs a day,<br>never recorded before</div></div>
+  </div>
+
+  <footer>
+    <div class="note"><b>Bytes stay bytes.</b><br>Hex only when a human looks.</div>
+    <div class="links">www.sku20.dev</div>
+  </footer>
+</body>
+</html>

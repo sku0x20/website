@@ -1,0 +1,7 @@
+Great question, and you're right. I dug in: the profiler's context is native, one slot per OS thread, so it stays on the carrier while OTel's context moves with the virtual thread. After a remount, samples go missing on an idle carrier or land on the wrong request on a busy one. Trace-linked, yes; accurate per-request attribution, not on virtual threads. I haven't measured how bad it gets under load yet.
+
+Two fixes I can see:
+1. Swap the tag on mount/unmount. Needs a hook the JDK keeps internal today.
+2. Read the mounted virtual thread's context at sample time. That's how Go's pprof labels get it right, but it needs a profiler built into the runtime.
+
+Wrote it up here: https://www.sku20.dev/blog/which-request-burned-the-cpu-span-tagged-profiles-on-virtual-threads/
