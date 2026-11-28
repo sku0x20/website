@@ -1,6 +1,6 @@
 ---
 title: "ClickHouse Returns Bytes, the Browser Does the Rest"
-description: "Hub packets moved to ClickHouse, and people needed to read them in Grafana. The design call: ClickHouse filters and returns raw bytes, nothing more. Formatting, grep and download run in the browser, on rows already loaded."
+description: "Hub packets moved to ClickHouse, and people needed to read them in Grafana. The design call: ClickHouse filters and returns plain hex, nothing more. Formatting, grep and download run in the browser, on rows already loaded."
 date: "Nov 28, 2026"
 tags: ["Grafana", "ClickHouse", "IoT", "Architecture", "Claude Code"]
 image: "/assets/hex-table-regex-grep.png"
@@ -20,7 +20,7 @@ Grafana reads through read-only ClickHouse users. The live one is capped at 2M r
 
 ## The Decision
 
-The same ClickHouse takes every packet from about 5,000 hubs. Any work a dashboard puts on it competes with ingest. So the rule: **ClickHouse filters and returns raw bytes. Nothing else.**
+The same ClickHouse takes every packet from about 5,000 hubs. Any work a dashboard puts on it competes with ingest. So the rule: **ClickHouse filters and returns the bytes as plain `hex()`. Nothing else.**
 
 Everything a person does with those rows after that happens in the browser.
 
