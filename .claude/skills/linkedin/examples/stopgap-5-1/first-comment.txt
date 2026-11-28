@@ -1,2 +1,0 @@
-Release: https://github.com/sku0x20/stopgap/releases/tag/v5.1.0
-PR with the decisions: https://github.com/sku0x20/stopgap/pull/58
