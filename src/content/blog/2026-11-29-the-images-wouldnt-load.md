@@ -5,7 +5,7 @@ date: "Nov 29, 2026"
 tags: ["frp", "Angie", "Let's Encrypt", "DNS"]
 ---
 
-A website developer at eglu shares his local site and its Strapi CMS with design and marketing. He did it through ngrok, and ngrok kept running out of data. A separate synced environment would have been one more place to keep up to date. I wanted a self-hosted replacement, and I wanted it path-based.
+A website developer on our team shares his local site and its Strapi CMS with design and marketing. He did it through ngrok, and ngrok kept running out of data. A separate synced environment would have been one more place to keep up to date. I wanted a self-hosted replacement, and I wanted it path-based.
 
 ---
 
