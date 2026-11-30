@@ -48,3 +48,4 @@ Stopgap 5.1: versioned migrations with a Go binary instead of Flyway,2026-11-07,
 They were never logs: hex packet logs from Loki to ClickHouse,2026-11-13,https://www.linkedin.com/feed/update/urn:li:activity:7527002044247789568/
 ClickHouse returns bytes, the browser does the rest: Grafana hex table panel,2026-11-28,https://www.linkedin.com/feed/update/urn:li:activity:7532501608195317760/
 The images wouldn't load: self-hosted dev tunnels with frp and a wildcard cert from Angie's DNS,2026-11-29,https://www.linkedin.com/feed/update/urn:li:activity:7532683429411274752/
+The compiler hashed the path: field firmware rebuilt byte for byte in Docker,2026-11-30,https://www.linkedin.com/feed/update/urn:li:activity:7533140142606143488/
