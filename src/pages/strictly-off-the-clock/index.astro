@@ -1,0 +1,32 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import episodes from '../../data/strictly-off-the-clock.json';
+
+const description = 'A role-reversal webtoon set inside a divided fashion house.';
+---
+
+<Layout title="Strictly Off the Clock" description={description}>
+    <section class="article-header">
+        <div class="article-header-inner">
+            <h1>Strictly Off the Clock</h1>
+            <p class="comic-premise">
+                Clara Sinclair runs Sinclair Classic, the smaller half of a heritage fashion house,
+                and holds her forty percent without shortcuts. Ren Hale has quietly kept her
+                operations running for eight years. Now he wants to clock out for good.
+            </p>
+        </div>
+    </section>
+
+    <section class="blog-grid-wrap">
+        <ol class="blog-grid comic-episodes">
+            {episodes.map((ep) => (
+                <li>
+                    <a href={`/strictly-off-the-clock/ep${ep.n}`} class="post-card">
+                        <span class="post-card-date">Episode {ep.n}</span>
+                        <h3>{ep.title}</h3>
+                    </a>
+                </li>
+            ))}
+        </ol>
+    </section>
+</Layout>

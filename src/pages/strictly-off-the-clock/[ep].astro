@@ -1,0 +1,33 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import episodes from '../../data/strictly-off-the-clock.json';
+
+export function getStaticPaths() {
+    return episodes.map((ep, i) => ({
+        params: { ep: `ep${ep.n}` },
+        props: { ep, prev: episodes[i - 1], next: episodes[i + 1] },
+    }));
+}
+
+const { ep, prev, next } = Astro.props;
+const base = '/strictly-off-the-clock';
+---
+
+<Layout title={`Episode ${ep.n}: ${ep.title} | Strictly Off the Clock`} description={`Strictly Off the Clock, Episode ${ep.n}: ${ep.title}`}>
+    <section class="article-header">
+        <div class="article-header-inner">
+            <a href={base} class="comic-series">Strictly Off the Clock</a>
+            <h1>Episode {ep.n}: {ep.title}</h1>
+        </div>
+    </section>
+
+    <div class="comic-strip">
+        <img src={`${base}/ep${ep.n}/strip.png`} width={ep.width} height={ep.height} alt={`Episode ${ep.n}: ${ep.title}`} decoding="async" />
+    </div>
+
+    <nav class="comic-pager">
+        {prev ? <a href={`${base}/ep${prev.n}`}>&larr; Episode {prev.n}</a> : <span />}
+        <a href={base}>All episodes</a>
+        {next ? <a href={`${base}/ep${next.n}`}>Episode {next.n} &rarr;</a> : <span />}
+    </nav>
+</Layout>
