@@ -18,6 +18,18 @@
     font-size: 0.85rem;
 }
 
+.comic-cover {
+    max-width: 780px;
+    margin: 48px auto 0;
+    padding: 0 24px;
+}
+
+.comic-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
 .comic-strip {
     max-width: 780px;
     margin: 48px auto 0;

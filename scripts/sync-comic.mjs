@@ -23,6 +23,8 @@ const episodes = readdirSync(`${SRC}/output`)
         };
     });
 
+copyFileSync(`${SRC}/output/cover/cover_poster.png`, `public/${SLUG}/cover.png`);
+
 mkdirSync('src/data', { recursive: true });
 writeFileSync(`src/data/${SLUG}.json`, JSON.stringify(episodes, null, 4) + '\n');
 console.log(episodes.map((e) => `ep${e.n}: ${e.title}`).join('\n'));
