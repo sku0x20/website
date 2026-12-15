@@ -240,9 +240,7 @@ main {
 .project-card,
 .writing-item,
 .post-card,
-.value-cell,
-.cv-project-card,
-.cv-scope-box {
+.value-cell {
     position: relative;
     overflow: hidden;
     backdrop-filter: blur(10px);
@@ -251,9 +249,7 @@ main {
 .project-card > *,
 .writing-item > *,
 .post-card > *,
-.value-cell > *,
-.cv-project-card > *,
-.cv-scope-box > * {
+.value-cell > * {
     position: relative;
     z-index: 2;
 }
@@ -261,9 +257,7 @@ main {
 .project-card::before,
 .writing-item::before,
 .post-card::before,
-.value-cell::before,
-.cv-project-card::before,
-.cv-scope-box::before {
+.value-cell::before {
     content: '';
     position: absolute;
     inset: 0;
@@ -282,9 +276,7 @@ main {
 .project-card::after,
 .writing-item::after,
 .post-card::after,
-.value-cell::after,
-.cv-project-card::after,
-.cv-scope-box::after {
+.value-cell::after {
     content: '';
     position: absolute;
     inset: -1px;
@@ -310,14 +302,10 @@ main {
 .writing-item:hover::before,
 .post-card:hover::before,
 .value-cell:hover::before,
-.cv-project-card:hover::before,
-.cv-scope-box:hover::before,
 .project-card:hover::after,
 .writing-item:hover::after,
 .post-card:hover::after,
-.value-cell:hover::after,
-.cv-project-card:hover::after,
-.cv-scope-box:hover::after {
+.value-cell:hover::after {
     opacity: 1;
 }
 

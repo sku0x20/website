@@ -7,8 +7,6 @@ import '../styles/home.css';
 import '../styles/about.css';
 import '../styles/blog.css';
 import '../styles/article.css';
-import '../styles/cv.css';
-import '../styles/resume.css';
 import '../styles/comic.css';
 import '../styles/responsive.css';
 
@@ -38,7 +36,7 @@ const person = {
     email: 'mailto:siddhantkumarupmanyu@gmail.com',
     address: { '@type': 'PostalAddress', addressLocality: 'Bengaluru', addressCountry: 'IN' },
     worksFor: { '@type': 'Organization', name: 'eGlu Smart Homes' },
-    knowsAbout: ['Platform Engineering', 'Site Reliability Engineering', 'Kubernetes', 'Terraform', 'Google Cloud Platform', 'AWS', 'Linux', 'Observability', 'ClickHouse', 'Go'],
+    knowsAbout: ['Platform Engineering', 'Site Reliability Engineering', 'Kubernetes', 'Terraform', 'Google Cloud Platform', 'AWS', 'Linux', 'Observability', 'ClickHouse', 'Go', 'Kotlin', 'OpenID Connect', 'Distributed Systems'],
     sameAs: ['https://linkedin.com/in/sku20', 'https://github.com/sku0x20'],
 };
 ---
@@ -98,7 +96,7 @@ const person = {
         // Spotlight cursor tracking for cards
         let mouseRaf = null;
         window.addEventListener('pointermove', function(e) {
-            const card = e.target.closest('.project-card, .writing-item, .post-card, .value-cell, .cv-project-card, .cv-scope-box');
+            const card = e.target.closest('.project-card, .writing-item, .post-card, .value-cell');
             if (!card) return;
             if (mouseRaf) return;
             mouseRaf = requestAnimationFrame(function() {
@@ -384,7 +382,6 @@ const person = {
         </a>
         <div class="nav-links">
             <a href="/about" aria-current={isActive('/about') ? 'page' : undefined}>About</a>
-            <a href="/resume" aria-current={isActive('/resume') ? 'page' : undefined}>Resume</a>
             <a href="/blog" aria-current={isActive('/blog') ? 'page' : undefined}>Blog</a>
             <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark/light mode" title="Toggle theme">
                 <!-- Sun icon (shown in dark mode) -->
